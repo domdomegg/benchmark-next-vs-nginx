@@ -1,11 +1,13 @@
 /* eslint-disable no-await-in-loop */
 import {performance} from 'perf_hooks';
-import puppeteer from 'puppeteer';
 import {url} from './urlToTest';
 
 const ITERATIONS = 500;
 
 export const runPuppeteerBenchmark = async () => {
+	// puppeteer is ESM-only from v26; this package is CommonJS, so load it with import()
+	const {default: puppeteer} = await import('puppeteer');
+
 	// Launch the browser and open a new blank page
 	const browser = await puppeteer.launch();
 
